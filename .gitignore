@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Local server log
+*.log
+
+# Editor
+.vscode/
+.idea/
