@@ -111,39 +111,42 @@
       width: 100%;
       max-width: 600px;
       padding: 14px 20px 16px;
-      flex: 1;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    /* Everything in main keeps its natural size by default; only the
-       card is allowed to grow and claim whatever space is left. Because
-       body has min-height (not a hard height), if the page ever needs
-       more room than the viewport gives, it grows and scrolls normally
-       instead of clipping anything. */
+    /* main never shrinks below its natural content height (flex-shrink:0
+       above), and neither do its children below — so if content is ever
+       taller than the viewport, body (which only has a min-height) grows
+       to fit it and the page scrolls, instead of anything being squeezed
+       or clipped. */
     main > * {
       flex-shrink: 0;
     }
 
-    /* ===== Flip Card ===== */
+    /* ===== Flip Card =====
+       Height is NOT delegated to flexbox/percentage tricks. iOS Safari is
+       unreliable at letting you touch-scroll an overflow:auto element that
+       lives inside a transform-style:preserve-3d ancestor (this card's
+       flip), so instead JS measures each face's real content height and
+       sets #card-inner's height to fit it exactly — the card is simply
+       always big enough, and any leftover overflow is handled by the
+       normal, always-reliable outer page scroll. See syncCardHeight(). */
     .card-scene {
       perspective: 1400px;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 50dvh;
     }
 
     .card-inner {
       position: relative;
       width: 100%;
-      flex: 1;
+      min-height: 50dvh;
       transform-style: preserve-3d;
-      transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s ease;
     }
 
     .card-scene.flipped .card-inner {
@@ -191,9 +194,7 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: 100%;
       gap: 10px;
-      min-height: 0;
     }
 
     .word {
@@ -231,9 +232,7 @@
       font-size: clamp(1.05rem, 3.6vw, 1.35rem);
       line-height: 1.75;
       color: var(--text);
-      overflow-y: auto;
-      flex: 1;
-      min-height: 0;
+      overflow-y: auto; /* safety net only — syncCardHeight() sizes the card to fit this exactly */
     }
 
     .hard-word {
@@ -291,8 +290,6 @@
     .back-phrase-view {
       display: flex;
       flex-direction: column;
-      flex: 1;
-      min-height: 0;
     }
 
     .back-header {
@@ -318,7 +315,6 @@
     .definition {
       font-size: 0.93rem;
       line-height: 1.75;
-      flex: 1;
     }
 
     .definition ol {
@@ -376,7 +372,6 @@
     .phrase-note {
       font-size: 1rem;
       line-height: 1.8;
-      flex: 1;
       white-space: pre-wrap;
     }
 
@@ -947,9 +942,6 @@ function renderFront(deck, item) {
   const inner = document.getElementById('card-inner');
   inner.style.transition = 'none';
   scene.classList.remove('flipped');
-  requestAnimationFrame(() => {
-    inner.style.transition = '';
-  });
 
   if (deck.key === 'phrases') {
     renderPhraseCard(item);
@@ -958,7 +950,46 @@ function renderFront(deck, item) {
   }
 
   document.getElementById('card-back').scrollTop = 0;
+  syncCardHeight();
+
+  requestAnimationFrame(() => {
+    inner.style.transition = '';
+  });
 }
+
+// ──────────────────────────────────────────────
+// Card sizing — measure the currently-facing side's real content
+// height and size #card-inner to fit it exactly. iOS Safari does not
+// reliably let you touch-scroll an overflow:auto box that lives inside
+// a transform-style:preserve-3d ancestor (this card's flip), so instead
+// of relying on internal scroll, the card is simply always tall enough
+// to show everything; any residual overflow falls back to the normal
+// outer page scroll, which always works.
+// ──────────────────────────────────────────────
+function getActiveFaceContentEl() {
+  const deck = currentDeck();
+  const flipped = document.getElementById('card-scene').classList.contains('flipped');
+  if (deck.key === 'phrases') {
+    return document.getElementById(flipped ? 'back-phrase-view' : 'front-phrase-view');
+  }
+  return document.getElementById(flipped ? 'back-word-view' : 'front-word-view');
+}
+
+function syncCardHeight() {
+  const inner = document.getElementById('card-inner');
+  const flipped = document.getElementById('card-scene').classList.contains('flipped');
+  const faceEl = document.getElementById(flipped ? 'card-back' : 'card-front');
+  const contentEl = getActiveFaceContentEl();
+
+  const faceStyle = getComputedStyle(faceEl);
+  const vPadding = (parseFloat(faceStyle.paddingTop) || 0) + (parseFloat(faceStyle.paddingBottom) || 0);
+  const needed = contentEl.scrollHeight + vPadding;
+  const floor = window.innerHeight * 0.5;
+
+  inner.style.height = Math.max(needed, floor) + 'px';
+}
+
+window.addEventListener('resize', syncCardHeight);
 
 function renderWordCard(item) {
   document.getElementById('word-display').textContent    = item.word;
@@ -1107,6 +1138,7 @@ function hideTooltip() {
 // ──────────────────────────────────────────────
 function flipCard() {
   document.getElementById('card-scene').classList.toggle('flipped');
+  syncCardHeight();
   hideTooltip();
 }
 
