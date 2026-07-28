@@ -23,58 +23,64 @@
       --sans:         ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      min-height: 100svh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      overflow: hidden;
     }
 
     /* ===== Header ===== */
     header {
       width: 100%;
       max-width: 600px;
-      padding: 28px 24px 0;
+      padding: 14px 20px 0;
+      flex-shrink: 0;
     }
 
     .header-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: var(--serif);
-      font-size: 1.35rem;
+      font-size: 1.1rem;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
 
     .progress-label {
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     /* ===== Deck tabs ===== */
     .deck-tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .deck-tab {
       flex: 1;
-      padding: 10px 14px;
-      border-radius: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-bg);
       color: var(--muted);
       font-family: var(--sans);
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -105,11 +111,19 @@
     main {
       width: 100%;
       max-width: 600px;
-      padding: 28px 24px 40px;
+      padding: 14px 20px 16px;
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    /* Everything in main keeps its natural size by default; only the
+       card is allowed to grow/shrink to fill whatever space is left. */
+    main > * {
+      flex-shrink: 0;
     }
 
     /* ===== Flip Card ===== */
@@ -118,12 +132,15 @@
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      flex: 1 1 220px;
+      min-height: 220px;
+      display: flex;
     }
 
     .card-inner {
       position: relative;
       width: 100%;
-      height: 340px;
+      flex: 1;
       transform-style: preserve-3d;
       transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -355,26 +372,9 @@
     }
 
     /* ——— Phrase back ——— */
-    .phrase-original {
-      font-family: var(--serif);
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: var(--muted);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .phrase-original .hard-word {
-      color: var(--muted);
-      border-bottom-color: var(--border);
-      cursor: pointer;
-    }
-
     .phrase-note {
-      font-size: 0.95rem;
-      line-height: 1.75;
+      font-size: 1rem;
+      line-height: 1.8;
       flex: 1;
       white-space: pre-wrap;
     }
@@ -451,9 +451,9 @@
     }
 
     .pill-toggle label {
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 16px;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--muted);
       cursor: pointer;
       transition: background 0.18s, color 0.18s;
@@ -479,12 +479,12 @@
     }
 
     .btn-capture {
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-bg);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-family: var(--sans);
       cursor: pointer;
       transition: background 0.14s;
@@ -493,7 +493,7 @@
     .btn-capture:hover { background: #f0ede6; }
 
     .inbox-info {
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -504,7 +504,7 @@
       background: none;
       border: none;
       color: var(--accent-dark);
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-family: var(--sans);
       cursor: pointer;
       padding: 0;
@@ -622,6 +622,11 @@
     .phrase-text::-webkit-scrollbar-track { background: transparent; }
     .card-back::-webkit-scrollbar-thumb,
     .phrase-text::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* Keyboard shortcuts don't apply on a touchscreen — reclaim the row */
+    @media (max-width: 520px), (pointer: coarse) {
+      .kbd-hint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -667,7 +672,6 @@
           <div class="notes-block" id="notes" style="display:none"></div>
         </div>
         <div class="back-phrase-view" id="back-phrase-view" style="display:none">
-          <div class="phrase-original" id="phrase-original-display"></div>
           <div class="phrase-note" id="phrase-note-display"></div>
           <div class="phrase-source" id="phrase-source-display"></div>
         </div>
@@ -840,7 +844,6 @@ async function boot() {
   });
 
   document.getElementById('phrase-text-display').addEventListener('click', handleHardWordClick);
-  document.getElementById('phrase-original-display').addEventListener('click', handleHardWordClick);
 
   applyDeckChrome();
   syncModeToggleUI();
@@ -981,7 +984,6 @@ function renderPhraseCard(item) {
     ? '<span class="badge-draft">草稿·待合并</span>'
     : '';
 
-  document.getElementById('phrase-original-display').innerHTML = renderPhraseHtml(item.text);
   document.getElementById('phrase-note-display').textContent = item.note ? item.note : '（没有备注）';
 
   const meta = [];
