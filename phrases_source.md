@@ -18,11 +18,7 @@ I had my CI evaluation with my audiologists May 27 and was approved for candidac
 
 What was the timeline for the entire process from start to finish? I realize everyone’s experiences varies but I just want to get an idea of what to expect. Thank you in advance. 😊
 
-备注：
-
-我在 5 月 27 日接受了听力专家的 CI 评估，并被批准为候选者。他们将记录转给了外科医生办公室，并告诉我他们会给我打电话约时间。现在已经过去两个多星期了，我还没有收到任何消息。我尽力保持耐心；我知道要经历很多事情。
-
-整个过程从开始到结束的时间表是怎样的？我知道每个人的经历都不尽相同，但我只是想了解一下该怎么做。在此先表示感谢。
+备注：我在 5 月 27 日接受了听力专家的 CI 评估，并被批准为候选者。他们将记录转给了外科医生办公室，并告诉我他们会给我打电话约时间。现在已经过去两个多星期了，我还没有收到任何消息。我尽力保持耐心；我知道要经历很多事情。整个过程从开始到结束的时间表是怎样的？我知道每个人的经历都不尽相同，但我只是想了解一下该怎么做。在此先表示感谢。
 
 来源：reddit
 
