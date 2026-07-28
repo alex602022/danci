@@ -23,19 +23,18 @@
       --sans:         ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif;
     }
 
-    html, body {
-      height: 100%;
-    }
-
     body {
       font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      height: 100dvh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      overflow: hidden;
+      /* No fixed height + overflow:hidden here on purpose: if real-device
+         font metrics / safe-area insets ever push content taller than the
+         viewport, the page must be able to scroll to reach it rather than
+         silently clipping it. */
     }
 
     /* ===== Header ===== */
@@ -113,15 +112,16 @@
       max-width: 600px;
       padding: 14px 20px 16px;
       flex: 1;
-      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      overflow-y: auto;
     }
 
     /* Everything in main keeps its natural size by default; only the
-       card is allowed to grow/shrink to fill whatever space is left. */
+       card is allowed to grow and claim whatever space is left. Because
+       body has min-height (not a hard height), if the page ever needs
+       more room than the viewport gives, it grows and scrolls normally
+       instead of clipping anything. */
     main > * {
       flex-shrink: 0;
     }
@@ -132,9 +132,10 @@
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
-      flex: 1 1 220px;
-      min-height: 220px;
       display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 50dvh;
     }
 
     .card-inner {
