@@ -44,7 +44,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     h1 {
@@ -57,6 +57,34 @@
     .progress-label {
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    /* ===== Deck tabs ===== */
+    .deck-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .deck-tab {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .deck-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     .progress-bar {
@@ -127,6 +155,29 @@
       text-align: center;
     }
 
+    .card-scene.mode-phrases .card-front {
+      align-items: stretch;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 26px 26px 44px;
+    }
+
+    .front-word-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .front-phrase-view {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      gap: 10px;
+      min-height: 0;
+    }
+
     .word {
       font-family: var(--serif);
       font-size: clamp(2rem, 7vw, 3rem);
@@ -142,13 +193,60 @@
       letter-spacing: 0.01em;
     }
 
+    .phrase-front-badges {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge-draft {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .phrase-text {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+      line-height: 1.75;
+      color: var(--text);
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .hard-word {
+      color: var(--accent-dark);
+      border-bottom: 1.5px dotted var(--accent);
+      cursor: pointer;
+    }
+
+    .hw-tooltip {
+      position: fixed;
+      display: none;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      z-index: 20;
+      pointer-events: none;
+    }
+
     .flip-hint {
       position: absolute;
       bottom: 18px;
+      left: 0;
+      right: 0;
       font-size: 0.75rem;
       color: var(--muted);
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
     }
 
@@ -169,6 +267,14 @@
       display: flex;
       flex-direction: column;
       gap: 0;
+    }
+
+    .back-word-view,
+    .back-phrase-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
     }
 
     .back-header {
@@ -245,6 +351,40 @@
       border-radius: 10px;
       font-size: 0.88rem;
       color: var(--text);
+      flex-shrink: 0;
+    }
+
+    /* ——— Phrase back ——— */
+    .phrase-original {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .phrase-original .hard-word {
+      color: var(--muted);
+      border-bottom-color: var(--border);
+      cursor: pointer;
+    }
+
+    .phrase-note {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      flex: 1;
+      white-space: pre-wrap;
+    }
+
+    .phrase-source {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
       flex-shrink: 0;
     }
 
@@ -329,6 +469,81 @@
       color: #fff;
     }
 
+    /* ===== Phrase tools (capture + inbox) ===== */
+    .phrase-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-capture {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+
+    .btn-capture:hover { background: #f0ede6; }
+
+    .inbox-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-family: var(--sans);
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .capture-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .capture-panel textarea,
+    .capture-panel input {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      resize: vertical;
+    }
+
+    .capture-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .capture-actions .btn {
+      padding: 8px 16px;
+    }
+
     /* ===== Empty / Done state ===== */
     .done-state {
       display: flex;
@@ -400,10 +615,13 @@
       font-size: 0.9rem;
     }
 
-    /* ===== Scrollbar (back face) ===== */
-    .card-back::-webkit-scrollbar { width: 4px; }
-    .card-back::-webkit-scrollbar-track { background: transparent; }
-    .card-back::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    /* ===== Scrollbar (back face / phrase text) ===== */
+    .card-back::-webkit-scrollbar,
+    .phrase-text::-webkit-scrollbar { width: 4px; }
+    .card-back::-webkit-scrollbar-track,
+    .phrase-text::-webkit-scrollbar-track { background: transparent; }
+    .card-back::-webkit-scrollbar-thumb,
+    .phrase-text::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
   </style>
 </head>
 <body>
@@ -412,6 +630,10 @@
   <div class="header-row">
     <h1>Danci</h1>
     <span class="progress-label" id="progress-label">…</span>
+  </div>
+  <div class="deck-tabs" id="deck-tabs">
+    <button class="deck-tab active" data-deck="words" onclick="switchDeck('words')">背单词</button>
+    <button class="deck-tab" data-deck="phrases" onclick="switchDeck('phrases')">背短语</button>
   </div>
   <div class="progress-bar">
     <div class="progress-fill" id="progress-fill" style="width:0%"></div>
@@ -424,18 +646,31 @@
     <div class="card-inner" id="card-inner">
 
       <div class="card-face card-front" id="card-front">
-        <div class="word" id="word-display">—</div>
-        <div class="phonetic" id="phonetic-display"></div>
+        <div class="front-word-view" id="front-word-view">
+          <div class="word" id="word-display">—</div>
+          <div class="phonetic" id="phonetic-display"></div>
+        </div>
+        <div class="front-phrase-view" id="front-phrase-view" style="display:none">
+          <div class="phrase-front-badges" id="phrase-front-badges"></div>
+          <div class="phrase-text" id="phrase-text-display"></div>
+        </div>
         <div class="flip-hint">点击翻转</div>
       </div>
 
       <div class="card-face card-back" id="card-back">
-        <div class="back-header">
-          <span class="back-word" id="back-word"></span>
-          <span class="back-phonetic" id="back-phonetic"></span>
+        <div class="back-word-view" id="back-word-view">
+          <div class="back-header">
+            <span class="back-word" id="back-word"></span>
+            <span class="back-phonetic" id="back-phonetic"></span>
+          </div>
+          <div class="definition" id="definition"></div>
+          <div class="notes-block" id="notes" style="display:none"></div>
         </div>
-        <div class="definition" id="definition"></div>
-        <div class="notes-block" id="notes" style="display:none"></div>
+        <div class="back-phrase-view" id="back-phrase-view" style="display:none">
+          <div class="phrase-original" id="phrase-original-display"></div>
+          <div class="phrase-note" id="phrase-note-display"></div>
+          <div class="phrase-source" id="phrase-source-display"></div>
+        </div>
       </div>
 
     </div>
@@ -453,7 +688,28 @@
       <input type="radio" name="mode" id="mode-pending" value="pending" checked>
       <label for="mode-pending">仅待复习</label>
       <input type="radio" name="mode" id="mode-all" value="all">
-      <label for="mode-all">全部单词</label>
+      <label for="mode-all" id="mode-all-label">全部单词</label>
+    </div>
+  </div>
+
+  <!-- Phrase capture entry point (phrase deck only) -->
+  <div class="phrase-tools" id="phrase-tools" style="display:none">
+    <button class="btn-capture" onclick="openCapturePanel()">＋ 记录短语</button>
+    <div class="inbox-info" id="inbox-info" style="display:none">
+      <span id="inbox-count-text"></span>
+      <button class="link-btn" onclick="exportInbox()">导出草稿</button>
+      <button class="link-btn" onclick="clearInbox()">清空草稿</button>
+    </div>
+  </div>
+
+  <!-- Phrase capture form -->
+  <div class="capture-panel" id="capture-panel" style="display:none">
+    <textarea id="capture-text" placeholder="短语原文（必填）" rows="3"></textarea>
+    <textarea id="capture-note" placeholder="备注 / 翻译（选填）" rows="2"></textarea>
+    <input id="capture-source" type="text" placeholder="来源（选填）">
+    <div class="capture-actions">
+      <button class="btn btn-skip" onclick="closeCapturePanel()">取消</button>
+      <button class="btn btn-known" onclick="saveCapture()">保存</button>
     </div>
   </div>
 
@@ -462,7 +718,7 @@
     <div class="done-state">
       <div class="done-icon">🎉</div>
       <div class="done-title">全部掌握了！</div>
-      <div class="done-sub">已掌握当前列表中的全部单词</div>
+      <div class="done-sub" id="done-sub">已掌握当前列表中的全部单词</div>
       <button class="btn-reset" onclick="resetAll()">重新开始</button>
     </div>
   </div>
@@ -473,30 +729,80 @@
   </div>
 </main>
 
+<div class="hw-tooltip" id="hw-tooltip"></div>
+
 <script>
+// ──────────────────────────────────────────────
+// Storage keys
+// ──────────────────────────────────────────────
+const STORAGE_KNOWN_WORDS   = 'danci_v1_known';           // 保持不变，不能动用户已有的背单词进度
+const STORAGE_KNOWN_PHRASES = 'danci_v1_known_phrases';
+const STORAGE_PHRASE_INBOX  = 'danci_phrase_inbox_v1';
+
 // ──────────────────────────────────────────────
 // State
 // ──────────────────────────────────────────────
-const STORAGE_KNOWN = 'danci_v1_known';
+let allWords      = [];
+let allPhrases    = [];
+let hardWords     = null;   // CET-6+ 查找表，可能为 null（加载失败时不做高亮）
+let queue         = [];
+let current       = null;
+let currentDeckKey = 'words';
+let viewModes     = { words: 'pending', phrases: 'pending' };
+let activeTooltipSpan = null;
 
-let allWords   = [];
-let queue      = [];
-let current    = null;
-let viewMode   = 'pending';  // 'pending' | 'all'
+const DECKS = {
+  words: {
+    key: 'words',
+    knownStorageKey: STORAGE_KNOWN_WORDS,
+    getItems: () => allWords,
+    getId: item => item.id,
+  },
+  phrases: {
+    key: 'phrases',
+    knownStorageKey: STORAGE_KNOWN_PHRASES,
+    getItems: () => getAllPhraseItems(),
+    getId: item => item.id,
+  },
+};
+
+function currentDeck() {
+  return DECKS[currentDeckKey];
+}
 
 // ──────────────────────────────────────────────
-// Storage
+// Known-set storage (per deck)
 // ──────────────────────────────────────────────
-function getKnown() {
+function getKnownSet(deck) {
   try {
-    return new Set(JSON.parse(localStorage.getItem(STORAGE_KNOWN) || '[]'));
+    return new Set(JSON.parse(localStorage.getItem(deck.knownStorageKey) || '[]'));
   } catch {
     return new Set();
   }
 }
 
-function saveKnown(set) {
-  localStorage.setItem(STORAGE_KNOWN, JSON.stringify([...set]));
+function saveKnownSet(deck, set) {
+  localStorage.setItem(deck.knownStorageKey, JSON.stringify([...set]));
+}
+
+// ──────────────────────────────────────────────
+// Phrase inbox (draft) storage
+// ──────────────────────────────────────────────
+function getInbox() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_PHRASE_INBOX) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveInbox(list) {
+  localStorage.setItem(STORAGE_PHRASE_INBOX, JSON.stringify(list));
+}
+
+function getAllPhraseItems() {
+  const drafts = getInbox().map(d => Object.assign({}, d, { isDraft: true }));
+  return allPhrases.concat(drafts);
 }
 
 // ──────────────────────────────────────────────
@@ -512,14 +818,33 @@ async function boot() {
     return;
   }
 
-  // Wire mode toggle
+  try {
+    const r = await fetch('phrases.json');
+    allPhrases = r.ok ? await r.json() : [];
+  } catch (e) {
+    allPhrases = [];
+  }
+
+  try {
+    const r = await fetch('hard_words.json');
+    hardWords = r.ok ? await r.json() : null;
+  } catch (e) {
+    hardWords = null;
+  }
+
   document.querySelectorAll('input[name="mode"]').forEach(el => {
     el.addEventListener('change', () => {
-      viewMode = el.value;
+      viewModes[currentDeckKey] = el.value;
       buildQueue();
     });
   });
 
+  document.getElementById('phrase-text-display').addEventListener('click', handleHardWordClick);
+  document.getElementById('phrase-original-display').addEventListener('click', handleHardWordClick);
+
+  applyDeckChrome();
+  syncModeToggleUI();
+  updateInboxInfo();
   buildQueue();
 }
 
@@ -531,17 +856,53 @@ function showError() {
 }
 
 // ──────────────────────────────────────────────
+// Deck switching
+// ──────────────────────────────────────────────
+function switchDeck(key) {
+  if (key === currentDeckKey) return;
+  currentDeckKey = key;
+  document.querySelectorAll('.deck-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.deck === key);
+  });
+  applyDeckChrome();
+  syncModeToggleUI();
+  buildQueue();
+}
+
+function applyDeckChrome() {
+  const isPhrase = currentDeckKey === 'phrases';
+  document.getElementById('card-scene').classList.toggle('mode-phrases', isPhrase);
+  document.getElementById('front-word-view').style.display   = isPhrase ? 'none' : '';
+  document.getElementById('front-phrase-view').style.display = isPhrase ? '' : 'none';
+  document.getElementById('back-word-view').style.display    = isPhrase ? 'none' : '';
+  document.getElementById('back-phrase-view').style.display  = isPhrase ? '' : 'none';
+  document.getElementById('phrase-tools').style.display       = isPhrase ? '' : 'none';
+  document.getElementById('mode-all-label').textContent = isPhrase ? '全部短语' : '全部单词';
+  document.getElementById('done-sub').textContent = isPhrase
+    ? '已掌握当前列表中的全部短语'
+    : '已掌握当前列表中的全部单词';
+  closeCapturePanel();
+  hideTooltip();
+}
+
+function syncModeToggleUI() {
+  const mode = viewModes[currentDeckKey];
+  document.getElementById('mode-pending').checked = mode === 'pending';
+  document.getElementById('mode-all').checked = mode === 'all';
+}
+
+// ──────────────────────────────────────────────
 // Queue management
 // ──────────────────────────────────────────────
 function buildQueue() {
-  const known = getKnown();
+  const deck  = currentDeck();
+  const known = getKnownSet(deck);
+  const items = deck.getItems();
+  const mode  = viewModes[deck.key];
 
-  let pool;
-  if (viewMode === 'pending') {
-    pool = allWords.filter(w => !known.has(w.id));
-  } else {
-    pool = [...allWords];
-  }
+  let pool = mode === 'pending'
+    ? items.filter(it => !known.has(deck.getId(it)))
+    : items.slice();
 
   if (pool.length === 0) {
     showDone();
@@ -554,13 +915,14 @@ function buildQueue() {
 }
 
 function advance() {
+  const deck = currentDeck();
   if (queue.length === 0) {
     // Seamlessly loop through the same pool
     buildQueue();
     return;
   }
   current = queue.pop();
-  renderFront(current);
+  renderFront(deck, current);
   updateProgress();
 }
 
@@ -574,44 +936,69 @@ function shuffle(arr) {
 }
 
 // ──────────────────────────────────────────────
-// Render
+// Render — shared flip reset + per-deck dispatch
 // ──────────────────────────────────────────────
-function renderFront(w) {
-  // Reset flip state
+function renderFront(deck, item) {
   const scene = document.getElementById('card-scene');
-  // Remove transition temporarily to snap back
   const inner = document.getElementById('card-inner');
   inner.style.transition = 'none';
   scene.classList.remove('flipped');
-  // Re-enable transition on next frame
   requestAnimationFrame(() => {
     inner.style.transition = '';
   });
 
-  document.getElementById('word-display').textContent    = w.word;
-  document.getElementById('phonetic-display').textContent = w.phonetic || '';
+  if (deck.key === 'phrases') {
+    renderPhraseCard(item);
+  } else {
+    renderWordCard(item);
+  }
 
-  // Pre-fill back
-  document.getElementById('back-word').textContent     = w.word;
-  document.getElementById('back-phonetic').textContent = w.phonetic_raw || w.phonetic || '';
-  document.getElementById('definition').innerHTML      = w.definition || '<span style="color:var(--muted)">暂无释义</span>';
+  document.getElementById('card-back').scrollTop = 0;
+}
+
+function renderWordCard(item) {
+  document.getElementById('word-display').textContent    = item.word;
+  document.getElementById('phonetic-display').textContent = item.phonetic || '';
+
+  document.getElementById('back-word').textContent     = item.word;
+  document.getElementById('back-phonetic').textContent = item.phonetic_raw || item.phonetic || '';
+  document.getElementById('definition').innerHTML      = item.definition || '<span style="color:var(--muted)">暂无释义</span>';
 
   const notesEl = document.getElementById('notes');
-  if (w.notes) {
-    notesEl.textContent = w.notes;
+  if (item.notes) {
+    notesEl.textContent = item.notes;
     notesEl.style.display = 'block';
   } else {
     notesEl.style.display = 'none';
   }
+}
 
-  // Scroll back face to top
-  document.getElementById('card-back').scrollTop = 0;
+function renderPhraseCard(item) {
+  hideTooltip();
+
+  document.getElementById('phrase-text-display').innerHTML = renderPhraseHtml(item.text);
+  document.getElementById('phrase-front-badges').innerHTML = item.isDraft
+    ? '<span class="badge-draft">草稿·待合并</span>'
+    : '';
+
+  document.getElementById('phrase-original-display').innerHTML = renderPhraseHtml(item.text);
+  document.getElementById('phrase-note-display').textContent = item.note ? item.note : '（没有备注）';
+
+  const meta = [];
+  if (item.source) meta.push(item.source);
+  const d = item.date || item.capturedAt;
+  if (d) meta.push(String(d).slice(0, 10));
+  const sourceEl = document.getElementById('phrase-source-display');
+  sourceEl.textContent = meta.join(' · ');
+  sourceEl.style.display = meta.length ? '' : 'none';
 }
 
 function updateProgress() {
-  const known  = getKnown();
-  const total  = allWords.length;
-  const done   = known.size;
+  const deck   = currentDeck();
+  const known  = getKnownSet(deck);
+  const items  = deck.getItems();
+  const total  = items.length;
+  const done   = items.filter(it => known.has(deck.getId(it))).length;
   const pct    = total > 0 ? (done / total * 100) : 0;
 
   document.getElementById('progress-label').textContent = `掌握 ${done} / ${total}`;
@@ -619,10 +1006,105 @@ function updateProgress() {
 }
 
 // ──────────────────────────────────────────────
-// User actions
+// CET-6+ highlighting
+// ──────────────────────────────────────────────
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+function lookupHardWord(token) {
+  if (!hardWords) return null;
+  const lower = token.toLowerCase();
+  if (hardWords[lower]) return hardWords[lower];
+
+  // 简单词形回退（不是完整的词形还原，够个人工具用）
+  const candidates = [];
+  if (lower.endsWith('ies')) candidates.push(lower.slice(0, -3) + 'y');
+  if (lower.endsWith('es'))  candidates.push(lower.slice(0, -2));
+  if (lower.endsWith('s') && !lower.endsWith('ss')) candidates.push(lower.slice(0, -1));
+  if (lower.endsWith('ing')) {
+    candidates.push(lower.slice(0, -3));
+    candidates.push(lower.slice(0, -3) + 'e');
+  }
+  if (lower.endsWith('ed')) {
+    candidates.push(lower.slice(0, -2));
+    candidates.push(lower.slice(0, -1));
+    candidates.push(lower.slice(0, -2) + 'e');
+  }
+  for (const c of candidates) {
+    if (hardWords[c]) return hardWords[c];
+  }
+  return null;
+}
+
+function renderPhraseHtml(text) {
+  const re = /[A-Za-z']+/g;
+  let result = '';
+  let lastIndex = 0;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    result += escapeHtml(text.slice(lastIndex, m.index));
+    const token = m[0];
+    const info = lookupHardWord(token);
+    if (info) {
+      const phonetic = escapeHtml(info.phonetic || '');
+      const level = escapeHtml(info.level || '');
+      result += `<span class="hard-word" data-phonetic="${phonetic}" data-level="${level}">${escapeHtml(token)}</span>`;
+    } else {
+      result += escapeHtml(token);
+    }
+    lastIndex = re.lastIndex;
+  }
+  result += escapeHtml(text.slice(lastIndex));
+  return result;
+}
+
+function handleHardWordClick(e) {
+  const span = e.target.closest('.hard-word');
+  if (!span) {
+    hideTooltip();
+    return;
+  }
+  e.stopPropagation();
+  if (activeTooltipSpan === span) {
+    hideTooltip();
+    return;
+  }
+  showTooltip(span);
+}
+
+function showTooltip(span) {
+  const phonetic = span.dataset.phonetic;
+  const level = span.dataset.level;
+  if (!phonetic && !level) return;
+
+  const tip = document.getElementById('hw-tooltip');
+  tip.textContent = [phonetic, level].filter(Boolean).join(' · ');
+  tip.style.display = 'block';
+
+  const r = span.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+  let left = r.left + r.width / 2 - tipRect.width / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+  tip.style.left = left + 'px';
+  tip.style.top = (r.bottom + 6) + 'px';
+
+  activeTooltipSpan = span;
+}
+
+function hideTooltip() {
+  document.getElementById('hw-tooltip').style.display = 'none';
+  activeTooltipSpan = null;
+}
+
+// ──────────────────────────────────────────────
+// User actions — review
 // ──────────────────────────────────────────────
 function flipCard() {
   document.getElementById('card-scene').classList.toggle('flipped');
+  hideTooltip();
 }
 
 function skipCard() {
@@ -631,15 +1113,92 @@ function skipCard() {
 
 function markKnown() {
   if (!current) return;
-  const known = getKnown();
-  known.add(current.id);
-  saveKnown(known);
+  const deck = currentDeck();
+  const known = getKnownSet(deck);
+  known.add(deck.getId(current));
+  saveKnownSet(deck, known);
   updateProgress();
   advance();
 }
 
 function resetAll() {
-  localStorage.removeItem(STORAGE_KNOWN);
+  const deck = currentDeck();
+  localStorage.removeItem(deck.knownStorageKey);
+  buildQueue();
+}
+
+// ──────────────────────────────────────────────
+// User actions — phrase capture / inbox
+// ──────────────────────────────────────────────
+function openCapturePanel() {
+  document.getElementById('capture-panel').style.display = 'flex';
+  document.getElementById('capture-text').focus();
+}
+
+function closeCapturePanel() {
+  document.getElementById('capture-panel').style.display = 'none';
+  document.getElementById('capture-text').value = '';
+  document.getElementById('capture-note').value = '';
+  document.getElementById('capture-source').value = '';
+}
+
+function saveCapture() {
+  const textEl = document.getElementById('capture-text');
+  const text = textEl.value.trim();
+  if (!text) {
+    textEl.focus();
+    return;
+  }
+  const note = document.getElementById('capture-note').value.trim();
+  const source = document.getElementById('capture-source').value.trim();
+
+  const inbox = getInbox();
+  inbox.push({
+    id: 'draft-' + Date.now(),
+    text,
+    note,
+    source,
+    capturedAt: new Date().toISOString(),
+  });
+  saveInbox(inbox);
+
+  closeCapturePanel();
+  updateInboxInfo();
+  buildQueue();
+}
+
+function updateInboxInfo() {
+  const info = document.getElementById('inbox-info');
+  const n = getInbox().length;
+  if (n === 0) {
+    info.style.display = 'none';
+    return;
+  }
+  info.style.display = '';
+  document.getElementById('inbox-count-text').textContent = `草稿箱：${n} 条待合并`;
+}
+
+function exportInbox() {
+  const inbox = getInbox();
+  if (inbox.length === 0) return;
+
+  const blob = new Blob([JSON.stringify(inbox, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `phrase_inbox_${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function clearInbox() {
+  if (getInbox().length === 0) return;
+  if (!confirm('确定清空草稿箱吗？请确保已经导出并合并进 phrases.json，否则未合并的内容会丢失。')) return;
+  localStorage.removeItem(STORAGE_PHRASE_INBOX);
+  updateInboxInfo();
   buildQueue();
 }
 
